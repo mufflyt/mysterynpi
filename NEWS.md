@@ -1,3 +1,30 @@
+# mysterynpi 0.13.0
+
+* **New: a physician vs non-physician clinician screen** (`R/clinician_type.R`),
+  for keeping mid-level clinicians out of a physician cohort.
+
+  * `physician_degree()` reads MD / DO degree TOKENS from credential text
+    (`"M.D., FACOG"` -> `"MD"`, `"MBBS"` -> `"MD"`). Words are not degrees:
+    `"MEDICAL DIRECTOR"`, `"OSTEOPATHIC"` and `"PHARMD"` name none.
+    Parenthesised text is history, so `"CNM, MSN (formerly MD)"` names none.
+  * `is_physician_record()` decides TRUE / FALSE / NA from the NPPES
+    taxonomy first and the credential second. Any code in
+    `NONPHYSICIAN_TAXONOMY_PREFIXES` (NUCC v25.0: 363A physician assistant,
+    363L nurse practitioner, 364S clinical nurse specialist, the 367 family
+    of CRNA / advanced practice midwife / anesthesiologist assistant, 176B
+    midwife, 163W / 164W / 164X nurses, 374T) excludes the record even when
+    its credential says `"MD"`, the case of a certified nurse midwife who
+    entered a physician cohort on an `"MD"` in her roster name.
+  * `MIDLEVEL_CREDENTIALS` lists the credential tokens used when no
+    taxonomy is available.
+  * Two vignettes: `vignette("physician-degree")` and
+    `vignette("is-physician-record")`.
+
+* **`extract_suffix()` keeps the "Last, First" comma when the suffix carries
+  it.** `"SMITH JR, JOHN"` dropped its comma along with the `"JR,"` token,
+  so `parse_person()` read it as first = SMITH, last = JOHN. The comma now
+  stays: `"SMITH, JOHN"`, suffix `"JR"`.
+
 # mysterynpi 0.12.5
 
 * **`parse_person()` handles empty input, and `partition_npi_matches()`

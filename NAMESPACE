@@ -152,3 +152,9 @@ importFrom(stats, nobs)
 export(benchmark_axes)
 export(benchmark_decisions)
 export(benchmark_comparison)
+
+# --- 0.13.0: physician vs non-physician clinician screen ---------------------
+export(physician_degree)
+export(is_physician_record)
+export(NONPHYSICIAN_TAXONOMY_PREFIXES)
+export(MIDLEVEL_CREDENTIALS)

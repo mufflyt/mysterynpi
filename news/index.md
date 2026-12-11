@@ -1,5 +1,41 @@
 # Changelog
 
+## mysterynpi 0.14.0
+
+- **New: NPI guards and helpers** (`R/npi_guards.R`).
+
+  - [`assert_npi_key()`](https://mufflyt.github.io/mysterynpi/reference/assert_npi_key.md)
+    stops a join on an NPI column when more than `max_invalid` (default
+    5%) of non-missing values fail
+    [`npi_luhn_ok()`](https://mufflyt.github.io/mysterynpi/reference/npi_luhn_ok.md),
+    when the key is entirely `NA`, or (with `raw`) when canonicalisation
+    blanked more than half of the values. The error names the join, the
+    counts and examples. Its test reproduces a shipped bug: a Luhn check
+    that omits the `80840` prefix rejects every valid NPI.
+  - [`npi_status_on()`](https://mufflyt.github.io/mysterynpi/reference/npi_status_on.md)
+    gives `"active"`, `"deactivated"`, `"reactivated"` or `"unknown"` on
+    a date. A missing NPI or date is `"unknown"`, never `"active"`.
+    Deactivation is not retirement, and nothing returns `"retired"`.
+  - [`nppes_primary_taxonomy()`](https://mufflyt.github.io/mysterynpi/reference/nppes_primary_taxonomy.md)
+    picks the code whose primary switch is `"Y"` across the NPPES
+    taxonomy slots; contradictory primaries give `NA` and
+    `attr(, "multiple_primary")`; `fallback = "first"` uses slot 1 and
+    counts it in `attr(, "n_fallback")`.
+  - [`infer_sex_from_name()`](https://mufflyt.github.io/mysterynpi/reference/infer_sex_from_name.md)
+    reads a user-supplied name-frequency table (no default list is
+    shipped) and returns `probability_female`, `assigned` with an
+    ambiguous band, and `source`. It describes a cohort; it must not
+    feed
+    [`gender_agreement()`](https://mufflyt.github.io/mysterynpi/reference/gender_agreement.md).
+    [`sex_waterfall()`](https://mufflyt.github.io/mysterynpi/reference/sex_waterfall.md)
+    takes NPPES, then board, then name inference, recording the source
+    per row. `inst/extdata/synthetic_name_sex_reference.csv` holds
+    invented names for examples and tests.
+
+- [`match_npi()`](https://mufflyt.github.io/mysterynpi/reference/match_npi.md)
+  now asserts that every input id appears exactly once across `matches`,
+  `review` and `unmatched`, and errors if not.
+
 ## mysterynpi 0.13.0
 
 - **New: a physician vs non-physician clinician screen**

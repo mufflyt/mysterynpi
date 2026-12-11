@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">mysterynpi</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.13.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.14.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -44,6 +44,21 @@
       <small>Source: <a href="https://github.com/mufflyt/mysterynpi/blob/master/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.14.0" id="mysterynpi-0140">mysterynpi 0.14.0<a class="anchor" aria-label="anchor" href="#mysterynpi-0140"></a></h2>
+<ul><li>
+<p><strong>New: NPI guards and helpers</strong> (<code>R/npi_guards.R</code>).</p>
+<ul><li>
+<code><a href="../reference/assert_npi_key.html">assert_npi_key()</a></code> stops a join on an NPI column when more than <code>max_invalid</code> (default 5%) of non-missing values fail <code><a href="../reference/npi_luhn_ok.html">npi_luhn_ok()</a></code>, when the key is entirely <code>NA</code>, or (with <code>raw</code>) when canonicalisation blanked more than half of the values. The error names the join, the counts and examples. Its test reproduces a shipped bug: a Luhn check that omits the <code>80840</code> prefix rejects every valid NPI.</li>
+<li>
+<code><a href="../reference/npi_status_on.html">npi_status_on()</a></code> gives <code>"active"</code>, <code>"deactivated"</code>, <code>"reactivated"</code> or <code>"unknown"</code> on a date. A missing NPI or date is <code>"unknown"</code>, never <code>"active"</code>. Deactivation is not retirement, and nothing returns <code>"retired"</code>.</li>
+<li>
+<code><a href="../reference/nppes_primary_taxonomy.html">nppes_primary_taxonomy()</a></code> picks the code whose primary switch is <code>"Y"</code> across the NPPES taxonomy slots; contradictory primaries give <code>NA</code> and <code>attr(, "multiple_primary")</code>; <code>fallback = "first"</code> uses slot 1 and counts it in <code>attr(, "n_fallback")</code>.</li>
+<li>
+<code><a href="../reference/infer_sex_from_name.html">infer_sex_from_name()</a></code> reads a user-supplied name-frequency table (no default list is shipped) and returns <code>probability_female</code>, <code>assigned</code> with an ambiguous band, and <code>source</code>. It describes a cohort; it must not feed <code><a href="../reference/gender_agreement.html">gender_agreement()</a></code>. <code><a href="../reference/sex_waterfall.html">sex_waterfall()</a></code> takes NPPES, then board, then name inference, recording the source per row. <code>inst/extdata/synthetic_name_sex_reference.csv</code> holds invented names for examples and tests.</li>
+</ul></li>
+<li><p><code><a href="../reference/match_npi.html">match_npi()</a></code> now asserts that every input id appears exactly once across <code>matches</code>, <code>review</code> and <code>unmatched</code>, and errors if not.</p></li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.13.0" id="mysterynpi-0130">mysterynpi 0.13.0<a class="anchor" aria-label="anchor" href="#mysterynpi-0130"></a></h2>
 <ul><li>

@@ -122,6 +122,10 @@ Three verdicts; “uninformative” is load-bearing and is not agreement.
   : Do two recorded genders agree, disagree, or decide nothing?
 - [`normalize_gender()`](https://mufflyt.github.io/mysterynpi/reference/normalize_gender.md)
   : Normalise recorded gender codes to \`"M"\`, \`"F"\`, or \`NA\`
+- [`infer_sex_from_name()`](https://mufflyt.github.io/mysterynpi/reference/infer_sex_from_name.md)
+  : Probability that a first name is female, from a reference table
+- [`sex_waterfall()`](https://mufflyt.github.io/mysterynpi/reference/sex_waterfall.md)
+  : Sex from the best available source, recording which one
 - [`nickname_agreement()`](https://mufflyt.github.io/mysterynpi/reference/nickname_agreement.md)
   : Do two given-name tokens agree once recorded nicknames are admitted?
 - [`given_name_agreement()`](https://mufflyt.github.io/mysterynpi/reference/given_name_agreement.md)
@@ -266,11 +270,17 @@ Profession screen from NUCC taxonomy and credential degree tokens.
   : NUCC taxonomy prefixes for non-physician clinicians
 - [`MIDLEVEL_CREDENTIALS`](https://mufflyt.github.io/mysterynpi/reference/MIDLEVEL_CREDENTIALS.md)
   : Credential tokens that mark a non-physician (mid-level) clinician
+- [`nppes_primary_taxonomy()`](https://mufflyt.github.io/mysterynpi/reference/nppes_primary_taxonomy.md)
+  : The primary taxonomy from the NPPES taxonomy slots
 
 ## NPI
 
 - [`npi_luhn_ok()`](https://mufflyt.github.io/mysterynpi/reference/npi_luhn_ok.md)
   : Is this a structurally valid NPI?
+- [`assert_npi_key()`](https://mufflyt.github.io/mysterynpi/reference/assert_npi_key.md)
+  : Refuse a join on an NPI column that is mostly broken
+- [`npi_status_on()`](https://mufflyt.github.io/mysterynpi/reference/npi_status_on.md)
+  : NPI status on a date
 - [`npi_corroborate()`](https://mufflyt.github.io/mysterynpi/reference/npi_corroborate.md)
   : Corroborate candidate NPIs against a registry snapshot
 - [`ORG_NOISE`](https://mufflyt.github.io/mysterynpi/reference/ORG_NOISE.md)

@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">mysterynpi</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.13.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.14.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -422,6 +422,20 @@
 
         </dt>
         <dd>Normalise recorded gender codes to `"M"`, `"F"`, or `NA`</dd>
+
+        <dt>
+
+          <code><a href="infer_sex_from_name.html">infer_sex_from_name()</a></code>
+
+        </dt>
+        <dd>Probability that a first name is female, from a reference table</dd>
+
+        <dt>
+
+          <code><a href="sex_waterfall.html">sex_waterfall()</a></code>
+
+        </dt>
+        <dd>Sex from the best available source, recording which one</dd>
 
         <dt>
 
@@ -847,6 +861,13 @@
 
         </dt>
         <dd>Credential tokens that mark a non-physician (mid-level) clinician</dd>
+
+        <dt>
+
+          <code><a href="nppes_primary_taxonomy.html">nppes_primary_taxonomy()</a></code>
+
+        </dt>
+        <dd>The primary taxonomy from the NPPES taxonomy slots</dd>
       </dl></div><div class="section level2">
       <h2 id="npi">NPI<a class="anchor" aria-label="anchor" href="#npi"></a></h2>
 
@@ -863,6 +884,20 @@
 
         </dt>
         <dd>Is this a structurally valid NPI?</dd>
+
+        <dt>
+
+          <code><a href="assert_npi_key.html">assert_npi_key()</a></code>
+
+        </dt>
+        <dd>Refuse a join on an NPI column that is mostly broken</dd>
+
+        <dt>
+
+          <code><a href="npi_status_on.html">npi_status_on()</a></code>
+
+        </dt>
+        <dd>NPI status on a date</dd>
 
         <dt>
 

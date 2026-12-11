@@ -300,7 +300,7 @@ result_db$run_manifest[c("backend", "table", "package_version", "nickname_policy
 #> [1] "npidata"
 #> 
 #> $package_version
-#> [1] "0.13.0"
+#> [1] "0.14.0"
 #> 
 #> $nickname_policy
 #> [1] "nickname-policy-2026-09-07"

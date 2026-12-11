@@ -47,6 +47,7 @@
 <url><loc>https://mufflyt.github.io/mysterynpi/reference/assert_middle_agreement_contract.html</loc></url>
 <url><loc>https://mufflyt.github.io/mysterynpi/reference/assert_nickname_agreement_contract.html</loc></url>
 <url><loc>https://mufflyt.github.io/mysterynpi/reference/assert_nickname_policy.html</loc></url>
+<url><loc>https://mufflyt.github.io/mysterynpi/reference/assert_npi_key.html</loc></url>
 <url><loc>https://mufflyt.github.io/mysterynpi/reference/assert_org_name_matches_person_contract.html</loc></url>
 <url><loc>https://mufflyt.github.io/mysterynpi/reference/assert_suffix_agreement_contract.html</loc></url>
 <url><loc>https://mufflyt.github.io/mysterynpi/reference/assert_surname_agreement_contract.html</loc></url>
@@ -85,6 +86,7 @@
 <url><loc>https://mufflyt.github.io/mysterynpi/reference/graduation_year_band.html</loc></url>
 <url><loc>https://mufflyt.github.io/mysterynpi/reference/has_name_information.html</loc></url>
 <url><loc>https://mufflyt.github.io/mysterynpi/reference/index.html</loc></url>
+<url><loc>https://mufflyt.github.io/mysterynpi/reference/infer_sex_from_name.html</loc></url>
 <url><loc>https://mufflyt.github.io/mysterynpi/reference/is_physician_record.html</loc></url>
 <url><loc>https://mufflyt.github.io/mysterynpi/reference/is_undefined_number.html</loc></url>
 <url><loc>https://mufflyt.github.io/mysterynpi/reference/join_ledger_entry.html</loc></url>
@@ -123,6 +125,8 @@
 <url><loc>https://mufflyt.github.io/mysterynpi/reference/npi_luhn_ok.html</loc></url>
 <url><loc>https://mufflyt.github.io/mysterynpi/reference/npi_match_evidence.html</loc></url>
 <url><loc>https://mufflyt.github.io/mysterynpi/reference/npi_search.html</loc></url>
+<url><loc>https://mufflyt.github.io/mysterynpi/reference/npi_status_on.html</loc></url>
+<url><loc>https://mufflyt.github.io/mysterynpi/reference/nppes_primary_taxonomy.html</loc></url>
 <url><loc>https://mufflyt.github.io/mysterynpi/reference/org_name_matches_person.html</loc></url>
 <url><loc>https://mufflyt.github.io/mysterynpi/reference/parse_npi_licenses.html</loc></url>
 <url><loc>https://mufflyt.github.io/mysterynpi/reference/parse_npi_search.html</loc></url>
@@ -139,6 +143,7 @@
 <url><loc>https://mufflyt.github.io/mysterynpi/reference/resolve_na_action.html</loc></url>
 <url><loc>https://mufflyt.github.io/mysterynpi/reference/resolve_one_to_one.html</loc></url>
 <url><loc>https://mufflyt.github.io/mysterynpi/reference/resolve_ordered_classes.html</loc></url>
+<url><loc>https://mufflyt.github.io/mysterynpi/reference/sex_waterfall.html</loc></url>
 <url><loc>https://mufflyt.github.io/mysterynpi/reference/split_given.html</loc></url>
 <url><loc>https://mufflyt.github.io/mysterynpi/reference/sql_first_initial.html</loc></url>
 <url><loc>https://mufflyt.github.io/mysterynpi/reference/sql_middle_initial_guard.html</loc></url>

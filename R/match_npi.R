@@ -130,6 +130,7 @@ match_npi <- function(roster, nppes, table = NULL, id, given = NULL, middle = NU
   partitions <- partition_npi_matches(roster, candidates, id = id,
                                       result_columns = result_columns,
                                       missing_name = inputs$missing_name)
+  .assert_one_row_per_id(partitions, as.character(roster[[id]]), id)
   reference_counts <- generated$reference_counts
   counts <- list(
     roster_rows = nrow(roster), matches = nrow(partitions$matches),

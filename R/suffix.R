@@ -88,7 +88,12 @@ extract_suffix <- function(x) {
     # answers for one token.
     if (length(canon)) canon[1] <- NA_character_
     hit <- !is.na(canon)
-    nm <- paste(parts[!hit], collapse = " ")
+    # a suffix token carrying the "Last, First" comma ("SMITH JR, JOHN")
+    # leaves the comma behind; dropping it flipped surname and given name
+    kept <- parts
+    kept[hit] <- ifelse(grepl(",", parts[hit], fixed = TRUE), ",", "")
+    nm <- paste(kept[nzchar(kept)], collapse = " ")
+    nm <- gsub(",+", ",", gsub("[[:space:]]+,", ",", nm))
     nm <- gsub("[[:space:]]+", " ", trimws(gsub("[ ,]+$", "", nm)))
     list(name = nm,
          suffix = if (any(hit)) canon[max(which(hit))] else NA_character_)

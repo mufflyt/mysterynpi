@@ -121,3 +121,15 @@ test_that("the shipped contract passes, and can fail", {
   never_veto <- function(a, b) rep("uninformative", length(a))
   expect_error(assert_suffix_agreement_contract(never_veto))
 })
+
+test_that("a suffix carrying the Last, First comma keeps the comma", {
+  # "SMITH JR, JOHN" lost its comma with the JR token and parsed as
+  # first = SMITH, last = JOHN
+  got <- extract_suffix(c("SMITH JR, JOHN", "Smith, Jr., John", "SMITH JR"))
+  expect_identical(got$name, c("SMITH, JOHN", "Smith, John", "SMITH"))
+  expect_identical(got$suffix, rep("JR", 3))
+  p <- parse_person(c("SMITH JR, JOHN", "John Smith Jr"))
+  expect_identical(p$last, c("SMITH", "SMITH"))
+  expect_identical(p$first, c("JOHN", "JOHN"))
+  expect_identical(p$suffix, c("JR", "JR"))
+})

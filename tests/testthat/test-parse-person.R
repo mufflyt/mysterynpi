@@ -286,3 +286,10 @@ test_that("empty and NULL inputs return a 0-row frame, not an rbind error", {
     expect_identical(names(out), c("first", "middle", "last", "suffix"))
   }
 })
+
+test_that("surname particles stay attached to the surname", {
+  p <- parse_person(c("Mary St. James", "Juan de la Cruz",
+                      "Ludwig van Beethoven", "Mary St. James, MD, FACOG"))
+  expect_identical(p$last, c("ST JAMES", "DE LA CRUZ", "VAN BEETHOVEN", "ST JAMES"))
+  expect_identical(p$first, c("MARY", "JUAN", "LUDWIG", "MARY"))
+})

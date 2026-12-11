@@ -64,6 +64,8 @@ reference:
   - person_matches
   - gender_agreement
   - normalize_gender
+  - infer_sex_from_name
+  - sex_waterfall
   - nickname_agreement
   - given_name_agreement
   - assert_given_name_agreement_contract
@@ -135,9 +137,12 @@ reference:
   - is_physician_record
   - NONPHYSICIAN_TAXONOMY_PREFIXES
   - MIDLEVEL_CREDENTIALS
+  - nppes_primary_taxonomy
 - title: NPI
   contents:
   - npi_luhn_ok
+  - assert_npi_key
+  - npi_status_on
   - npi_corroborate
   - ORG_NOISE
   - org_name_matches_person

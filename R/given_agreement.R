@@ -36,7 +36,7 @@
 #'         normalisation, so case, punctuation, spacing and accents can
 #'         never read as difference;
 #'       \item `"nickname"` - a RECORDED one-hop [NICKNAME_EDGES] relation
-#'         (a recorded edge or a shared formal root, the same relation
+#'         (a direct recorded edge only, the same relation
 #'         [nickname_agreement()] corroborates on, never transitive
 #'         closure). Declared equivalence, not spelling similarity:
 #'         JULIA/JULIE corroborates because the corpus records the edge,

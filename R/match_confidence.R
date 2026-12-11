@@ -105,15 +105,17 @@ npi_match_evidence <- function(roster_given, roster_surname,
 #'
 #' Grades evidence after the resolver has chosen a candidate; it does not
 #' decide whether the candidate is acceptable. `high` requires the strongest
-#' query tier, corroborating state, corroborating surname, and exact or
-#' recorded-initial given-name agreement. `medium` requires exact given-name
-#' agreement or corroborating geography. A candidate without a corroborating
+#' query tier, corroborating state, corroborating surname, and exact
+#' given-name agreement. `medium` requires no given-name conflict plus exact
+#' or initial given-name agreement or corroborating geography; a bare initial
+#' therefore caps at `medium`. Any given-name conflict grades `low`, whatever
+#' the geography. A candidate without a corroborating
 #' surname is `unmatched`; tied or contested candidates are `ambiguous` when
 #' the caller marks them so (for example, from `match_npi()`'s review reason).
 #'
 #' Given-name handling is canonical: a bare recorded initial corroborates with
 #' reason `initial`; two different full names that merely share a first letter
-#' conflict and do not receive initial credit.
+#' conflict, receive no initial credit, and grade `low`.
 #'
 #' @param evidence Data frame from [npi_match_evidence()].
 #' @param query_tier Integer or numeric vector describing the query tier that
@@ -161,8 +163,13 @@ grade_npi_match_confidence <- function(evidence, query_tier = NA_integer_,
   active <- active & !ambiguous
 
   tier1 <- !is.na(query_tier) & query_tier == 1
-  high <- active & tier1 & state_ok & (given_exact | given_initial)
-  medium <- active & !high & (given_exact | state_ok | city_ok)
+  # A conflicting given name is evidence against identity: geography or a
+  # shared surname never lifts it above low. A bare initial is compatible,
+  # never identifying, so it caps at medium.
+  given_conflict <- evidence$given_verdict == "conflicts"
+  high <- active & tier1 & state_ok & given_exact
+  medium <- active & !high & !given_conflict &
+    (given_exact | given_initial | state_ok | city_ok)
   out[high] <- "high"
   out[medium] <- "medium"
   out

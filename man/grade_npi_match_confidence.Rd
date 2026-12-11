@@ -28,16 +28,18 @@ Character vector of labels from [NPI_MATCH_CONFIDENCE_LEVELS].
 \description{
 Grades evidence after the resolver has chosen a candidate; it does not
 decide whether the candidate is acceptable. `high` requires the strongest
-query tier, corroborating state, corroborating surname, and exact or
-recorded-initial given-name agreement. `medium` requires exact given-name
-agreement or corroborating geography. A candidate without a corroborating
+query tier, corroborating state, corroborating surname, and exact
+given-name agreement. `medium` requires no given-name conflict plus exact
+or initial given-name agreement or corroborating geography; a bare initial
+therefore caps at `medium`. Any given-name conflict grades `low`, whatever
+the geography. A candidate without a corroborating
 surname is `unmatched`; tied or contested candidates are `ambiguous` when
 the caller marks them so (for example, from `match_npi()`'s review reason).
 }
 \details{
 Given-name handling is canonical: a bare recorded initial corroborates with
 reason `initial`; two different full names that merely share a first letter
-conflict and do not receive initial credit.
+conflict, receive no initial credit, and grade `low`.
 }
 \examples{
 ev <- npi_match_evidence("John", "Smith", "John", "Smith",

@@ -16,8 +16,9 @@ logical.
 }
 \description{
 THE SAME RELATION [nickname_agreement()] corroborates on: equal after
-normalisation, a recorded edge in either direction, or a shared formal
-root. One hop, never transitive closure -- a shared NICKNAME does not
+normalisation, or a recorded edge in either direction. Two nicknames that
+merely share a formal root (SANDY and AL, both ALEXANDER) are NOT
+equivalent. One hop, never transitive closure -- a shared NICKNAME does not
 equate two formal names, so `AL` pairs with `ALBERT` and with
 `ALEXANDER` while `ALBERT` and `ALEXANDER` stay distinct.
 }

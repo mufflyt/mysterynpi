@@ -53,6 +53,10 @@ nickname AL; they do not thereby corroborate each other. The lookup runs
 from each token to the formal names it may stand for -- one hop, no
 transitive closure -- so a hub nickname can never weld two distinct formal
 names together. AL vs ALBERT corroborates; ALBERT vs ALEXANDER conflicts.
+Nor do two NICKNAMES that share a formal name: SANDY and AL both stand for
+ALEXANDER, yet SANDY vs AL conflicts, because SANDY is also SANDRA and AL
+is also ALBERT. A direct recorded edge corroborates, and so do two
+nicknames that stand for exactly the same formal names (ERIKA and ERICA).
 
 Each element should be ONE given-name token (e.g. one element of
 [given_tokens()]). Inputs pass through [name_key()] plus period removal,

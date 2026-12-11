@@ -17,7 +17,7 @@
 # the deterministic dictionary derived from NICKNAME_EDGES - the same pinned
 # corpus nickname_agreement() reads - so every consumer shares ONE truth
 # about what a name may stand for. Equivalence is the verdict rule's own
-# one-hop relation: a recorded edge or a shared formal root, never
+# one-hop relation: a direct recorded edge only, never
 # transitive closure, so AL may stand for ALBERT or ALEXANDER without ever
 # welding ALBERT to ALEXANDER.
 # =============================================================================
@@ -100,8 +100,9 @@ get_canonical_name <- function(name, nickname_dict) {
 #' Are two names one-hop equivalent under the corpus?
 #'
 #' THE SAME RELATION [nickname_agreement()] corroborates on: equal after
-#' normalisation, a recorded edge in either direction, or a shared formal
-#' root. One hop, never transitive closure -- a shared NICKNAME does not
+#' normalisation, or a recorded edge in either direction. Two nicknames that
+#' merely share a formal root (SANDY and AL, both ALEXANDER) are NOT
+#' equivalent. One hop, never transitive closure -- a shared NICKNAME does not
 #' equate two formal names, so `AL` pairs with `ALBERT` and with
 #' `ALEXANDER` while `ALBERT` and `ALEXANDER` stay distinct.
 #' @param name1,name2 names to compare.
@@ -117,9 +118,15 @@ are_nickname_equivalents <- function(name1, name2, nickname_dict) {
   check_scalar(name1, "name1"); check_scalar(name2, "name2")
   x <- normalize_string(name1); y <- normalize_string(name2)
   if (x == y) return(TRUE)
-  cx <- c(x, nickname_dict$nickname_to_formal[[x]])
-  cy <- c(y, nickname_dict$nickname_to_formal[[y]])
-  length(intersect(cx, cy)) > 0
+  if (y %in% nickname_dict$nickname_to_formal[[x]] ||
+      x %in% nickname_dict$nickname_to_formal[[y]]) {
+    return(TRUE)
+  }
+  # Two nicknames are equivalent only when they stand for exactly the same
+  # formal names (see nickname_agreement()).
+  fx <- sort(unique(nickname_dict$nickname_to_formal[[x]]))
+  fy <- sort(unique(nickname_dict$nickname_to_formal[[y]]))
+  length(fx) > 0 && identical(fx, fy)
 }
 
 #' All recorded nicknames for a formal name

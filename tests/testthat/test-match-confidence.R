@@ -27,14 +27,15 @@ test_that("npi_match_evidence refuses mispaired identity vectors", {
   )
 })
 
-test_that("grade high requires tier 1, state, surname, and exact-or-initial given evidence", {
+test_that("grade high requires tier 1, state, surname, and exact given evidence", {
   exact <- npi_match_evidence("John", "Smith", "John", "Smith",
                               roster_state = "CO", candidate_state = "CO")
   expect_identical(as.character(grade_npi_match_confidence(exact, query_tier = 1)), "high")
 
   initial <- npi_match_evidence("J", "Smith", "John", "Smith",
                                 roster_state = "CO", candidate_state = "CO")
-  expect_identical(as.character(grade_npi_match_confidence(initial, query_tier = 1)), "high")
+  # an initial is compatible, never identifying: it caps at medium
+  expect_identical(as.character(grade_npi_match_confidence(initial, query_tier = 1)), "medium")
 
   tier2 <- grade_npi_match_confidence(exact, query_tier = 2)
   expect_identical(as.character(tier2), "medium")
@@ -44,17 +45,20 @@ test_that("full names sharing only a first letter do not receive initial credit"
   ev <- npi_match_evidence("John", "Smith", "James", "Smith",
                            roster_state = "CO", candidate_state = "CO")
   expect_identical(ev$given_verdict, "conflicts")
-  # State corroboration is still medium, but there is no high-grade initial path.
-  expect_identical(as.character(grade_npi_match_confidence(ev, query_tier = 1)), "medium")
+  # A given-name conflict grades low whatever the geography.
+  expect_identical(as.character(grade_npi_match_confidence(ev, query_tier = 1)), "low")
 })
 
-test_that("grade medium uses exact given or geography; surname-only is low", {
+test_that("grade medium uses exact given or geography without a given conflict; surname-only is low", {
   exact_given <- npi_match_evidence("John", "Smith", "John", "Smith")
   expect_identical(as.character(grade_npi_match_confidence(exact_given, query_tier = 2)), "medium")
 
   geography <- npi_match_evidence("John", "Smith", "James", "Smith",
                                   roster_city = "Denver", candidate_city = "Denver")
-  expect_identical(as.character(grade_npi_match_confidence(geography, query_tier = 2)), "medium")
+  expect_identical(as.character(grade_npi_match_confidence(geography, query_tier = 2)), "low")
+  geo_ok <- npi_match_evidence(NA_character_, "Smith", "James", "Smith",
+                               roster_city = "Denver", candidate_city = "Denver")
+  expect_identical(as.character(grade_npi_match_confidence(geo_ok, query_tier = 2)), "medium")
 
   surname_only <- npi_match_evidence("John", "Smith", "James", "Smith")
   expect_identical(as.character(grade_npi_match_confidence(surname_only, query_tier = 2)), "low")

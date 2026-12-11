@@ -118,8 +118,15 @@ are_nickname_equivalents <- function(name1, name2, nickname_dict) {
   check_scalar(name1, "name1"); check_scalar(name2, "name2")
   x <- normalize_string(name1); y <- normalize_string(name2)
   if (x == y) return(TRUE)
-  y %in% nickname_dict$nickname_to_formal[[x]] ||
-    x %in% nickname_dict$nickname_to_formal[[y]]
+  if (y %in% nickname_dict$nickname_to_formal[[x]] ||
+      x %in% nickname_dict$nickname_to_formal[[y]]) {
+    return(TRUE)
+  }
+  # Two nicknames are equivalent only when they stand for exactly the same
+  # formal names (see nickname_agreement()).
+  fx <- sort(unique(nickname_dict$nickname_to_formal[[x]]))
+  fy <- sort(unique(nickname_dict$nickname_to_formal[[y]]))
+  length(fx) > 0 && identical(fx, fy)
 }
 
 #' All recorded nicknames for a formal name

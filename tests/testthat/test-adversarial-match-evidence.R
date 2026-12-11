@@ -18,13 +18,18 @@ test_that("nicknames that only share a formal name never corroborate", {
   }
 })
 
-test_that("CORPUS INVARIANT: every corroboration is exact or a direct edge", {
-  set.seed(42)
+test_that("CORPUS INVARIANT: every corroboration is exact, a direct edge, or the same formal set", {
+  withr::local_seed(42)
   nk <- unique(NICKNAME_EDGES$nickname)
   a <- sample(nk, 3000, replace = TRUE)
   b <- sample(nk, 3000, replace = TRUE)
   edge <- paste(NICKNAME_EDGES$name, NICKNAME_EDGES$nickname)
-  direct <- paste(a, b) %in% edge | paste(b, a) %in% edge | a == b
+  fo <- split(NICKNAME_EDGES$name, NICKNAME_EDGES$nickname)
+  same_set <- mapply(function(x, y) {
+    fx <- sort(unique(fo[[x]])); fy <- sort(unique(fo[[y]]))
+    length(fx) > 0 && identical(fx, fy)
+  }, a, b, USE.NAMES = FALSE)
+  direct <- paste(a, b) %in% edge | paste(b, a) %in% edge | a == b | same_set
   v <- nickname_agreement(a, b)
   expect_true(all(v[!direct] == "conflicts" | nchar(a[!direct]) == 1L |
                     nchar(b[!direct]) == 1L))
@@ -144,4 +149,14 @@ test_that("npi_match_audit: hostile inputs", {
   expect_error(npi_match_audit(list()), "match_npi")
   expect_error(npi_match_audit(NULL), "match_npi")
   expect_error(npi_match_audit(data.frame(x = 1)), "match_npi")
+})
+
+test_that("spelling variants with the same formal names corroborate; partial overlap does not", {
+  # ERIKA and ERICA stand only for FREDERICA: same person, different spelling.
+  expect_identical(nickname_agreement("ERIKA", "ERICA"), "corroborates")
+  # Partial overlap stays a conflict.
+  expect_identical(nickname_agreement("SANDY", "AL"), "conflicts")
+  expect_identical(nickname_agreement("CHRIS", "TINA"), "conflicts")
+  expect_identical(nickname_agreement("TERRY", "TESS"), "conflicts")
+  expect_identical(nickname_agreement("AL", "BERT"), "conflicts")
 })

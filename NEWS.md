@@ -18,6 +18,9 @@
   per roster id with the match score, rival count and tie flag, the
   confidence grade, and optionally the NPI status on a date from a
   caller-supplied status table.
+  Two nicknames that stand for exactly the same formal names still
+  corroborate (ERIKA and ERICA both stand only for FREDERICA), which keeps the
+  pinned Winkler census numbers (4 accepted of 327 true pairs) unchanged.
 
 # mysterynpi 0.14.0
 

@@ -95,7 +95,8 @@ nickname_dictionary_version <- function() {
 #' names together. AL vs ALBERT corroborates; ALBERT vs ALEXANDER conflicts.
 #' Nor do two NICKNAMES that share a formal name: SANDY and AL both stand for
 #' ALEXANDER, yet SANDY vs AL conflicts, because SANDY is also SANDRA and AL
-#' is also ALBERT. Only a direct recorded edge corroborates.
+#' is also ALBERT. A direct recorded edge corroborates, and so do two
+#' nicknames that stand for exactly the same formal names (ERIKA and ERICA).
 #'
 #' Each element should be ONE given-name token (e.g. one element of
 #' [given_tokens()]). Inputs pass through [name_key()] plus period removal,
@@ -151,7 +152,12 @@ nickname_agreement <- function(a, b, edges = mysterynpi::NICKNAME_EDGES,
     # A direct recorded edge only: one side is a formal name the other is
     # listed as standing for. Two nicknames that merely share a formal name
     # (SANDY and AL both stand for ALEXANDER) do not corroborate.
-    if (y %in% formals_of[[x]] || x %in% formals_of[[y]]) "corroborates"
-    else "conflicts"
+    if (y %in% formals_of[[x]] || x %in% formals_of[[y]]) return("corroborates")
+    # Two nicknames corroborate only when they stand for exactly the same
+    # formal names (ERIKA and ERICA both stand only for FREDERICA). A partial
+    # overlap is ambiguous: SANDY and AL share ALEXANDER, but SANDY is also
+    # SANDRA and AL is also ALBERT.
+    fx <- sort(unique(formals_of[[x]])); fy <- sort(unique(formals_of[[y]]))
+    if (length(fx) && identical(fx, fy)) "corroborates" else "conflicts"
   }, character(1))
 }

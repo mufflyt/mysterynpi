@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">mysterynpi</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.12.5</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.13.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -20,8 +20,10 @@
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/comparison-with-alternatives.html">Compared with an edit-distance matcher</a></li>
     <li><a class="dropdown-item" href="../articles/end-to-end-nppes-matching.html">End-to-end NPPES matching: a roster to NPIs with match_npi()</a></li>
+    <li><a class="dropdown-item" href="../articles/is-physician-record.html">Keeping mid-level clinicians out of a physician cohort</a></li>
     <li><a class="dropdown-item" href="../articles/missing-values-inputs-and-results.html">Appendix: missing values, input shapes, and the result object</a></li>
     <li><a class="dropdown-item" href="../articles/nickname-policy.html">Appendix: the nickname policy, and the ablation that decided it</a></li>
+    <li><a class="dropdown-item" href="../articles/physician-degree.html">Reading a physician degree from credential text</a></li>
     <li><a class="dropdown-item" href="../articles/resolving-a-roster.html">Resolving a roster to NPIs</a></li>
     <li><a class="dropdown-item" href="../articles/roster-benchmark.html">The roster benchmark: 190 labeled pairs, and what they measure</a></li>
     <li><a class="dropdown-item" href="../articles/vetoes-and-quarantine.html">Vetoes and quarantine: using conflicts without deleting people</a></li>
@@ -42,6 +44,20 @@
       <small>Source: <a href="https://github.com/mufflyt/mysterynpi/blob/master/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.13.0" id="mysterynpi-0130">mysterynpi 0.13.0<a class="anchor" aria-label="anchor" href="#mysterynpi-0130"></a></h2>
+<ul><li>
+<p><strong>New: a physician vs non-physician clinician screen</strong> (<code>R/clinician_type.R</code>), for keeping mid-level clinicians out of a physician cohort.</p>
+<ul><li>
+<code><a href="../reference/physician_degree.html">physician_degree()</a></code> reads MD / DO degree TOKENS from credential text (<code>"M.D., FACOG"</code> -&gt; <code>"MD"</code>, <code>"MBBS"</code> -&gt; <code>"MD"</code>). Words are not degrees: <code>"MEDICAL DIRECTOR"</code>, <code>"OSTEOPATHIC"</code> and <code>"PHARMD"</code> name none. Parenthesised text is history, so <code>"CNM, MSN (formerly MD)"</code> names none.</li>
+<li>
+<code><a href="../reference/is_physician_record.html">is_physician_record()</a></code> decides TRUE / FALSE / NA from the NPPES taxonomy first and the credential second. Any code in <code>NONPHYSICIAN_TAXONOMY_PREFIXES</code> (NUCC v25.0: 363A physician assistant, 363L nurse practitioner, 364S clinical nurse specialist, the 367 family of CRNA / advanced practice midwife / anesthesiologist assistant, 176B midwife, 163W / 164W / 164X nurses, 374T) excludes the record even when its credential says <code>"MD"</code>, the case of a certified nurse midwife who entered a physician cohort on an <code>"MD"</code> in her roster name.</li>
+<li>
+<code>MIDLEVEL_CREDENTIALS</code> lists the credential tokens used when no taxonomy is available.</li>
+<li>Two vignettes: <code><a href="../articles/physician-degree.html">vignette("physician-degree")</a></code> and <code><a href="../articles/is-physician-record.html">vignette("is-physician-record")</a></code>.</li>
+</ul></li>
+<li><p><strong><code><a href="../reference/extract_suffix.html">extract_suffix()</a></code> keeps the “Last, First” comma when the suffix carries it.</strong> <code>"SMITH JR, JOHN"</code> dropped its comma along with the <code>"JR,"</code> token, so <code><a href="../reference/parse_person.html">parse_person()</a></code> read it as first = SMITH, last = JOHN. The comma now stays: <code>"SMITH, JOHN"</code>, suffix <code>"JR"</code>.</p></li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.12.5" id="mysterynpi-0125">mysterynpi 0.12.5<a class="anchor" aria-label="anchor" href="#mysterynpi-0125"></a></h2>
 <ul><li>

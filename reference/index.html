@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">mysterynpi</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.12.5</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.13.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -20,8 +20,10 @@
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/comparison-with-alternatives.html">Compared with an edit-distance matcher</a></li>
     <li><a class="dropdown-item" href="../articles/end-to-end-nppes-matching.html">End-to-end NPPES matching: a roster to NPIs with match_npi()</a></li>
+    <li><a class="dropdown-item" href="../articles/is-physician-record.html">Keeping mid-level clinicians out of a physician cohort</a></li>
     <li><a class="dropdown-item" href="../articles/missing-values-inputs-and-results.html">Appendix: missing values, input shapes, and the result object</a></li>
     <li><a class="dropdown-item" href="../articles/nickname-policy.html">Appendix: the nickname policy, and the ablation that decided it</a></li>
+    <li><a class="dropdown-item" href="../articles/physician-degree.html">Reading a physician degree from credential text</a></li>
     <li><a class="dropdown-item" href="../articles/resolving-a-roster.html">Resolving a roster to NPIs</a></li>
     <li><a class="dropdown-item" href="../articles/roster-benchmark.html">The roster benchmark: 190 labeled pairs, and what they measure</a></li>
     <li><a class="dropdown-item" href="../articles/vetoes-and-quarantine.html">Vetoes and quarantine: using conflicts without deleting people</a></li>
@@ -808,6 +810,43 @@
 
         </dt>
         <dd>Confidence labels for an accepted NPI match</dd>
+      </dl></div><div class="section level2">
+      <h2 id="physician-vs-non-physician-clinician">Physician vs non-physician clinician<a class="anchor" aria-label="anchor" href="#physician-vs-non-physician-clinician"></a></h2>
+
+      <div class="section-desc"><p>Profession screen from NUCC taxonomy and credential degree tokens.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="physician_degree.html">physician_degree()</a></code>
+
+        </dt>
+        <dd>Physician degree named in a credential string</dd>
+
+        <dt>
+
+          <code><a href="is_physician_record.html">is_physician_record()</a></code>
+
+        </dt>
+        <dd>Is an NPPES record a physician? Three-valued.</dd>
+
+        <dt>
+
+          <code><a href="NONPHYSICIAN_TAXONOMY_PREFIXES.html">NONPHYSICIAN_TAXONOMY_PREFIXES</a></code>
+
+        </dt>
+        <dd>NUCC taxonomy prefixes for non-physician clinicians</dd>
+
+        <dt>
+
+          <code><a href="MIDLEVEL_CREDENTIALS.html">MIDLEVEL_CREDENTIALS</a></code>
+
+        </dt>
+        <dd>Credential tokens that mark a non-physician (mid-level) clinician</dd>
       </dl></div><div class="section level2">
       <h2 id="npi">NPI<a class="anchor" aria-label="anchor" href="#npi"></a></h2>
 

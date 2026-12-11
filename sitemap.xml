@@ -4,8 +4,10 @@
 <url><loc>https://mufflyt.github.io/mysterynpi/articles/comparison-with-alternatives.html</loc></url>
 <url><loc>https://mufflyt.github.io/mysterynpi/articles/end-to-end-nppes-matching.html</loc></url>
 <url><loc>https://mufflyt.github.io/mysterynpi/articles/index.html</loc></url>
+<url><loc>https://mufflyt.github.io/mysterynpi/articles/is-physician-record.html</loc></url>
 <url><loc>https://mufflyt.github.io/mysterynpi/articles/missing-values-inputs-and-results.html</loc></url>
 <url><loc>https://mufflyt.github.io/mysterynpi/articles/nickname-policy.html</loc></url>
+<url><loc>https://mufflyt.github.io/mysterynpi/articles/physician-degree.html</loc></url>
 <url><loc>https://mufflyt.github.io/mysterynpi/articles/resolving-a-roster.html</loc></url>
 <url><loc>https://mufflyt.github.io/mysterynpi/articles/roster-benchmark.html</loc></url>
 <url><loc>https://mufflyt.github.io/mysterynpi/articles/vetoes-and-quarantine.html</loc></url>
@@ -17,6 +19,7 @@
 <url><loc>https://mufflyt.github.io/mysterynpi/reference/LICENSE_STATUS_LEVELS.html</loc></url>
 <url><loc>https://mufflyt.github.io/mysterynpi/reference/MATCH_NPI_ATTRIBUTES.html</loc></url>
 <url><loc>https://mufflyt.github.io/mysterynpi/reference/MEDICAL_UNIT_PATTERNS.html</loc></url>
+<url><loc>https://mufflyt.github.io/mysterynpi/reference/MIDLEVEL_CREDENTIALS.html</loc></url>
 <url><loc>https://mufflyt.github.io/mysterynpi/reference/MIN_SURNAME_TOKEN.html</loc></url>
 <url><loc>https://mufflyt.github.io/mysterynpi/reference/NAME_NOISE.html</loc></url>
 <url><loc>https://mufflyt.github.io/mysterynpi/reference/NAME_SURNAME_PARTICLES.html</loc></url>
@@ -24,6 +27,7 @@
 <url><loc>https://mufflyt.github.io/mysterynpi/reference/NA_standards.html</loc></url>
 <url><loc>https://mufflyt.github.io/mysterynpi/reference/NICKNAME_EDGES.html</loc></url>
 <url><loc>https://mufflyt.github.io/mysterynpi/reference/NICKNAME_POLICY.html</loc></url>
+<url><loc>https://mufflyt.github.io/mysterynpi/reference/NONPHYSICIAN_TAXONOMY_PREFIXES.html</loc></url>
 <url><loc>https://mufflyt.github.io/mysterynpi/reference/NPI_MATCH_CONFIDENCE_LEVELS.html</loc></url>
 <url><loc>https://mufflyt.github.io/mysterynpi/reference/ORG_NOISE.html</loc></url>
 <url><loc>https://mufflyt.github.io/mysterynpi/reference/ROSTER_BENCHMARK.html</loc></url>
@@ -81,6 +85,7 @@
 <url><loc>https://mufflyt.github.io/mysterynpi/reference/graduation_year_band.html</loc></url>
 <url><loc>https://mufflyt.github.io/mysterynpi/reference/has_name_information.html</loc></url>
 <url><loc>https://mufflyt.github.io/mysterynpi/reference/index.html</loc></url>
+<url><loc>https://mufflyt.github.io/mysterynpi/reference/is_physician_record.html</loc></url>
 <url><loc>https://mufflyt.github.io/mysterynpi/reference/is_undefined_number.html</loc></url>
 <url><loc>https://mufflyt.github.io/mysterynpi/reference/join_ledger_entry.html</loc></url>
 <url><loc>https://mufflyt.github.io/mysterynpi/reference/ledgered_join.html</loc></url>
@@ -124,6 +129,7 @@
 <url><loc>https://mufflyt.github.io/mysterynpi/reference/parse_person.html</loc></url>
 <url><loc>https://mufflyt.github.io/mysterynpi/reference/person_matches.html</loc></url>
 <url><loc>https://mufflyt.github.io/mysterynpi/reference/phrase_key.html</loc></url>
+<url><loc>https://mufflyt.github.io/mysterynpi/reference/physician_degree.html</loc></url>
 <url><loc>https://mufflyt.github.io/mysterynpi/reference/pool_stats.html</loc></url>
 <url><loc>https://mufflyt.github.io/mysterynpi/reference/print.npi_match_result.html</loc></url>
 <url><loc>https://mufflyt.github.io/mysterynpi/reference/print.summary.npi_match_result.html</loc></url>

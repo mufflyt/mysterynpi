@@ -254,6 +254,19 @@ table.
 - [`NPI_MATCH_CONFIDENCE_LEVELS`](https://mufflyt.github.io/mysterynpi/reference/NPI_MATCH_CONFIDENCE_LEVELS.md)
   : Confidence labels for an accepted NPI match
 
+## Physician vs non-physician clinician
+
+Profession screen from NUCC taxonomy and credential degree tokens.
+
+- [`physician_degree()`](https://mufflyt.github.io/mysterynpi/reference/physician_degree.md)
+  : Physician degree named in a credential string
+- [`is_physician_record()`](https://mufflyt.github.io/mysterynpi/reference/is_physician_record.md)
+  : Is an NPPES record a physician? Three-valued.
+- [`NONPHYSICIAN_TAXONOMY_PREFIXES`](https://mufflyt.github.io/mysterynpi/reference/NONPHYSICIAN_TAXONOMY_PREFIXES.md)
+  : NUCC taxonomy prefixes for non-physician clinicians
+- [`MIDLEVEL_CREDENTIALS`](https://mufflyt.github.io/mysterynpi/reference/MIDLEVEL_CREDENTIALS.md)
+  : Credential tokens that mark a non-physician (mid-level) clinician
+
 ## NPI
 
 - [`npi_luhn_ok()`](https://mufflyt.github.io/mysterynpi/reference/npi_luhn_ok.md)

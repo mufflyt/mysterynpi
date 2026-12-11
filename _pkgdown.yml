@@ -126,6 +126,7 @@ reference:
   - MATCH_NPI_ATTRIBUTES
   - npi_match_evidence
   - grade_npi_match_confidence
+  - npi_match_audit
   - NPI_MATCH_CONFIDENCE_LEVELS
 - title: Physician vs non-physician clinician
   desc: Profession screen from NUCC taxonomy and credential degree tokens.

@@ -1,3 +1,24 @@
+# mysterynpi 0.14.0
+
+* **Fix: two nicknames that only share a formal name no longer corroborate.**
+  `nickname_agreement()`, `are_nickname_equivalents()` and so
+  `given_name_agreement()` now accept only an exact match or a direct
+  recorded edge (one side is a formal name, the other a listed nickname of
+  it). Before, SANDY vs AL, CHRIS vs TINA, TERRY vs TESS and AL vs BERT all
+  corroborated because each pair shares some formal name; they now
+  conflict. BILL/WILLIAM, BOB/ROBERT and LIZ/ELIZABETH are unchanged.
+  The cost is recall on spelling variants of one nickname that the corpus
+  records only as siblings (ABBY vs ABBEY, both ABIGAIL): they now conflict.
+  The frozen verdict snapshot was regenerated; 36 nickname rows moved from
+  corroborates to conflicts and nothing else changed.
+* **Fix: `grade_npi_match_confidence()` no longer lets a conflicting given
+  name grade medium or high.** Any given-name conflict now grades `low`, and
+  a bare initial caps at `medium` (`high` needs an exact given name).
+* **New: `npi_match_audit()`** flattens a `match_npi()` result into one row
+  per roster id with the match score, rival count and tie flag, the
+  confidence grade, and optionally the NPI status on a date from a
+  caller-supplied status table.
+
 # mysterynpi 0.13.0
 
 * **New: a physician vs non-physician clinician screen** (`R/clinician_type.R`),

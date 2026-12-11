@@ -17,7 +17,7 @@ here exactly as they would in [middle_agreement()]."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">mysterynpi</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.14.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.15.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -117,7 +117,11 @@ a reviewable data decision, not a code change.</p>
 nickname AL; they do not thereby corroborate each other. The lookup runs
 from each token to the formal names it may stand for – one hop, no
 transitive closure – so a hub nickname can never weld two distinct formal
-names together. AL vs ALBERT corroborates; ALBERT vs ALEXANDER conflicts.</p>
+names together. AL vs ALBERT corroborates; ALBERT vs ALEXANDER conflicts.
+Nor do two NICKNAMES that share a formal name: SANDY and AL both stand for
+ALEXANDER, yet SANDY vs AL conflicts, because SANDY is also SANDRA and AL
+is also ALBERT. A direct recorded edge corroborates, and so do two
+nicknames that stand for exactly the same formal names (ERIKA and ERICA).</p>
 <p>Each element should be ONE given-name token (e.g. one element of
 [given_tokens()]). Inputs pass through [name_key()] plus period removal,
 so `"k.c."` meets the table's `KC`.</p>

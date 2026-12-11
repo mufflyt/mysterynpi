@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">mysterynpi</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.14.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.15.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -44,6 +44,15 @@
       <small>Source: <a href="https://github.com/mufflyt/mysterynpi/blob/master/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.15.0" id="mysterynpi-0150">mysterynpi 0.15.0<a class="anchor" aria-label="anchor" href="#mysterynpi-0150"></a></h2>
+<ul><li>
+<strong>Fix: two nicknames that only share a formal name no longer corroborate.</strong> <code><a href="../reference/nickname_agreement.html">nickname_agreement()</a></code>, <code><a href="../reference/are_nickname_equivalents.html">are_nickname_equivalents()</a></code> and so <code><a href="../reference/given_name_agreement.html">given_name_agreement()</a></code> now accept only an exact match or a direct recorded edge (one side is a formal name, the other a listed nickname of it). Before, SANDY vs AL, CHRIS vs TINA, TERRY vs TESS and AL vs BERT all corroborated because each pair shares some formal name; they now conflict. BILL/WILLIAM, BOB/ROBERT and LIZ/ELIZABETH are unchanged. The cost is recall on spelling variants of one nickname that the corpus records only as siblings (ABBY vs ABBEY, both ABIGAIL): they now conflict. The frozen verdict snapshot was regenerated; 36 nickname rows moved from corroborates to conflicts and nothing else changed.</li>
+<li>
+<strong>Fix: <code><a href="../reference/grade_npi_match_confidence.html">grade_npi_match_confidence()</a></code> no longer lets a conflicting given name grade medium or high.</strong> Any given-name conflict now grades <code>low</code>, and a bare initial caps at <code>medium</code> (<code>high</code> needs an exact given name).</li>
+<li>
+<strong>New: <code><a href="../reference/npi_match_audit.html">npi_match_audit()</a></code></strong> flattens a <code><a href="../reference/match_npi.html">match_npi()</a></code> result into one row per roster id with the match score, rival count and tie flag, the confidence grade, and optionally the NPI status on a date from a caller-supplied status table. Two nicknames that stand for exactly the same formal names still corroborate (ERIKA and ERICA both stand only for FREDERICA), which keeps the pinned Winkler census numbers (4 accepted of 327 true pairs) unchanged.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.14.0" id="mysterynpi-0140">mysterynpi 0.14.0<a class="anchor" aria-label="anchor" href="#mysterynpi-0140"></a></h2>
 <ul><li>

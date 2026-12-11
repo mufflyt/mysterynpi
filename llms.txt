@@ -703,6 +703,9 @@ table.
   : Build canonical evidence fields for post-match grading
 - [`grade_npi_match_confidence()`](https://mufflyt.github.io/mysterynpi/reference/grade_npi_match_confidence.md)
   : Grade the confidence of an accepted NPI candidate
+- [`npi_match_audit()`](https://mufflyt.github.io/mysterynpi/reference/npi_match_audit.md)
+  : Audit a match result: score, ties, grade and NPI status per roster
+  row
 - [`NPI_MATCH_CONFIDENCE_LEVELS`](https://mufflyt.github.io/mysterynpi/reference/NPI_MATCH_CONFIDENCE_LEVELS.md)
   : Confidence labels for an accepted NPI match
 

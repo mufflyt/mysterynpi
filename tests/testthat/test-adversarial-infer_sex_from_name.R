@@ -1,4 +1,5 @@
-ref <- read.csv(test_path("..", "..", "inst", "extdata", "synthetic_name_sex_reference.csv"),
+ref <- read.csv(system.file("extdata", "synthetic_name_sex_reference.csv",
+                            package = "mysterynpi", mustWork = TRUE),
                 stringsAsFactors = FALSE)
 
 test_that("the band assigns female, male, ambiguous; unknown names are NA", {
